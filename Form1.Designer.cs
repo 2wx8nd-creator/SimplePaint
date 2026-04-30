@@ -30,6 +30,7 @@
             trbLineWidth = new TrackBar();
             btnOpenFile = new Button();
             btnSaveFile = new Button();
+            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)picCanvas).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -161,6 +162,7 @@
             btnSaveFile.TabIndex = 6;
             btnSaveFile.Text = "저장";
             btnSaveFile.UseVisualStyleBackColor = false;
+            btnSaveFile.Click += btnSaveFile_Click;
             // 
             // Form1
             // 
@@ -201,5 +203,6 @@
         private Button btnLine;
         private Button btnOpenFile;
         private Button btnSaveFile;
+        private SaveFileDialog saveFileDialog1;
     }
 }

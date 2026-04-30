@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Windows.Forms;
 
 namespace SimplePaint
@@ -24,13 +25,12 @@ namespace SimplePaint
         {
             InitializeComponent();
 
-            // 캔버스 초기화 (PictureBox 크기에 맞춤)
+
             canvasBitmap = new Bitmap(picCanvas.Width, picCanvas.Height);
             canvasGraphics = Graphics.FromImage(canvasBitmap);
             canvasGraphics.Clear(Color.White);
             picCanvas.Image = canvasBitmap;
 
-            // 이벤트 핸들러 명시적 연결
             picCanvas.MouseDown += PicCanvas_MouseDown;
             picCanvas.MouseMove += PicCanvas_MouseMove;
             picCanvas.MouseUp += PicCanvas_MouseUp;
@@ -60,7 +60,7 @@ namespace SimplePaint
         {
             if (!isDrawing) return;
             endPoint = e.Location;
-            picCanvas.Invalidate(); // 화면 갱신 -> Paint 이벤트 호출
+            picCanvas.Invalidate();
         }
 
         private void PicCanvas_MouseUp(object sender, MouseEventArgs e)
@@ -69,7 +69,6 @@ namespace SimplePaint
             isDrawing = false;
             endPoint = e.Location;
 
-            // 최종 도형을 비트맵에 그리기
             using (Pen pen = new Pen(currentColor, currentLineWidth))
             {
                 DrawShape(canvasGraphics, pen, startPoint, endPoint);
@@ -80,8 +79,6 @@ namespace SimplePaint
         private void PicCanvas_Paint(object sender, PaintEventArgs e)
         {
             if (!isDrawing) return;
-
-            // 마우스 이동 중에 보여줄 미리보기 점선
             using (Pen previewPen = new Pen(currentColor, currentLineWidth))
             {
                 previewPen.DashStyle = DashStyle.Dash;
@@ -109,7 +106,7 @@ namespace SimplePaint
 
         private Rectangle GetRectangle(Point p1, Point p2)
         {
-            // 도형의 시작점(x, y)과 크기(w, h) 계산
+
             return new Rectangle(
                 Math.Min(p1.X, p2.X),
                 Math.Min(p1.Y, p2.Y),
@@ -136,6 +133,51 @@ namespace SimplePaint
         private void trbLineWidth_Scroll(object sender, EventArgs e)
         {
             currentLineWidth = trbLineWidth.Value;
+        }
+
+        private void saveFileDialog1_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+
+        private void btnSaveFile_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Title = "이미지 저장";
+                saveFileDialog.OverwritePrompt = true;
+                saveFileDialog.Filter = "PNG 파일 (*.png)|*.png|JPEG 파일 (*.jpg)|*.jpg|Bitmap 파일 (*.bmp)|*.bmp|모든 파일 (*.*)|*.*";
+                saveFileDialog.DefaultExt = "png";
+
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        ImageFormat format = ImageFormat.Png;
+                        string extension = System.IO.Path.GetExtension(saveFileDialog.FileName).ToLower();
+
+                        switch (extension)
+                        {
+                            case ".jpg":
+                            case ".jpeg":
+                                format = ImageFormat.Jpeg;
+                                break;
+                            case ".bmp":
+                                format = ImageFormat.Bmp;
+                                break;
+                        }
+
+                        canvasBitmap.Save(saveFileDialog.FileName, format);
+
+                        MessageBox.Show("이미지가 성공적으로 저장되었습니다.", "알림", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"저장 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
     }
 }
