@@ -1,8 +1,8 @@
 namespace SimplePaint
 {
-    public partial class Form1 : Form
+    public partial class formSimplePaint : Form
     {
-        public Form1()
+        public formSimplePaint()
         {
             InitializeComponent();
         }
