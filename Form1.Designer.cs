@@ -1,16 +1,9 @@
 ﻿namespace SimplePaint
 {
-    partial class formSimplePaint
+    partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,13 +15,9 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formSimplePaint));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             picCanvas = new PictureBox();
             lblAppName = new Label();
             groupBox1 = new GroupBox();
@@ -74,7 +63,6 @@
             groupBox1.Controls.Add(btnRectangle);
             groupBox1.Controls.Add(btnLine);
             groupBox1.Controls.Add(btnCircle);
-            groupBox1.Font = new Font("맑은 고딕", 9F, FontStyle.Bold, GraphicsUnit.Point, 129);
             groupBox1.Location = new Point(32, 74);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(286, 112);
@@ -118,7 +106,6 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(cmbColor);
-            groupBox2.Font = new Font("맑은 고딕", 9F, FontStyle.Bold, GraphicsUnit.Point, 129);
             groupBox2.Location = new Point(324, 74);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(223, 43);
@@ -128,6 +115,7 @@
             // 
             // cmbColor
             // 
+            cmbColor.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbColor.FormattingEnabled = true;
             cmbColor.Items.AddRange(new object[] { "Black 검정", "Red 빨강", "Blue 파랑", "Green 녹색" });
             cmbColor.Location = new Point(6, 15);
@@ -138,7 +126,6 @@
             // groupBox3
             // 
             groupBox3.Controls.Add(trbLineWidth);
-            groupBox3.Font = new Font("맑은 고딕", 9F, FontStyle.Bold, GraphicsUnit.Point, 129);
             groupBox3.Location = new Point(324, 118);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(223, 68);
@@ -149,11 +136,9 @@
             // trbLineWidth
             // 
             trbLineWidth.Location = new Point(7, 18);
-            trbLineWidth.Minimum = 1;
             trbLineWidth.Name = "trbLineWidth";
             trbLineWidth.Size = new Size(209, 45);
             trbLineWidth.TabIndex = 0;
-            trbLineWidth.Value = 1;
             // 
             // btnOpenFile
             // 
@@ -168,7 +153,7 @@
             // 
             // btnSaveFile
             // 
-            btnSaveFile.BackColor = Color.LimeGreen;
+            btnSaveFile.BackColor = Color.FromArgb(0, 192, 0);
             btnSaveFile.Font = new Font("맑은 고딕", 24F, FontStyle.Bold, GraphicsUnit.Point, 129);
             btnSaveFile.Location = new Point(666, 81);
             btnSaveFile.Name = "btnSaveFile";
@@ -177,7 +162,7 @@
             btnSaveFile.Text = "저장";
             btnSaveFile.UseVisualStyleBackColor = false;
             // 
-            // formSimplePaint
+            // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -190,7 +175,7 @@
             Controls.Add(groupBox1);
             Controls.Add(lblAppName);
             Controls.Add(picCanvas);
-            Name = "formSimplePaint";
+            Name = "Form1";
             Text = "Simple Paint";
             ((System.ComponentModel.ISupportInitialize)picCanvas).EndInit();
             groupBox1.ResumeLayout(false);
